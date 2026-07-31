@@ -142,12 +142,3 @@ npm run deploy
 ```
 
 ---
-
-## 🔍 Code Review & Improvements Checklist
-
-- [x] **State Persistency**: Cart and Wishlist states are safely saved in `localStorage`.
-- [x] **Smooth Transitions**: Animated page changes via Framer Motion's `AnimatePresence`.
-- [x] **Error Handling**: Toast alerts render user feedback when actions are triggered (e.g. adding items to cart).
-- [ ] **Responsiveness Gap**:
-  - *Observation*: The Navbar links shrink or wrap awkwardly on mobile viewports.
-  - *Recommendation*: Add a mobile drawer/hamburger navigation toggle for viewports below `md` breakpoint.
