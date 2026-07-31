@@ -1,10 +1,46 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Redefine emerald to a sophisticated, deep forest/teal green */
+  --color-emerald-50: #f0fdfa;
+  --color-emerald-100: #ccfbf1;
+  --color-emerald-200: #99f6e4;
+  --color-emerald-300: #5eead4;
+  --color-emerald-400: #2dd4bf;
+  --color-emerald-500: #0f766e; /* Sophisticated deep teal-green */
+  --color-emerald-600: #115e59;
+  --color-emerald-700: #134e4a;
+  --color-emerald-800: #0f3e3b;
+  --color-emerald-900: #0d3432;
+
+  /* Redefine pink/rose to a elegant deep crimson/rose */
+  --color-pink-50: #fff1f2;
+  --color-pink-100: #ffe4e6;
+  --color-pink-200: #fecdd3;
+  --color-pink-300: #fda4af;
+  --color-pink-400: #fb7185;
+  --color-pink-500: #be123c; /* Elegant crimson/rose */
+  --color-pink-600: #9f1239;
+  --color-pink-700: #881337;
+  --color-pink-800: #4c0519;
+
+  /* Make default Tailwind border radii sleeker (less cartoonish) */
+  --radius-4xl: 20px;
+  --radius-3xl: 14px;
+  --radius-2xl: 10px;
+  --radius-xl: 8px;
+  --radius-lg: 6px;
+  --radius-md: 4px;
+}
 
 @layer base {
   body {
-    @apply transition-colors duration-500;
+    @apply transition-colors duration-500 antialiased;
   }
-}
+}
+

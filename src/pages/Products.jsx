@@ -124,16 +124,16 @@ const Products = () => {
 
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       
-      <div className="mb-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <div className="mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <h1 className="text-6xl font-black text-zinc-900 dark:text-white tracking-tight mb-6 transition-colors">
+            <h1 className="text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-2 transition-colors">
                 Our <span className="text-emerald-500">Collection</span>
             </h1>
           </div>
-          <div className="w-full lg:w-96">
+          <div className="w-full lg:w-80">
             <div className="relative group">
                 <input 
                     type="text" 
@@ -149,9 +149,9 @@ const Products = () => {
                             setSearchParams(params, { replace: true });
                         }
                     }}
-                    className="w-full bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-3xl py-5 pl-14 pr-6 focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-semibold text-zinc-800 dark:text-white placeholder:text-zinc-500 dark:placeholder:text-zinc-300 placeholder:opacity-100 shadow-sm"
+                    className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl py-3 pl-11 pr-4 focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-500 outline-none transition-all font-semibold text-sm text-zinc-850 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 shadow-xs"
                 />
-                <svg className="w-6 h-6 absolute left-5 top-1/2 -translate-y-1/2 text-zinc-300 dark:text-zinc-600 group-focus-within:text-emerald-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-650 group-focus-within:text-emerald-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
             </div>
@@ -159,15 +159,15 @@ const Products = () => {
         </div>
       </div>
 
-      <div className="flex gap-4 overflow-x-auto pb-8 mb-4 scrollbar-hide">
+      <div className="flex gap-3 overflow-x-auto pb-4 mb-4 scrollbar-hide">
         {categories.map(cat => (
           <button
             key={cat}
             onClick={() => handleCategoryChange(cat)}
-            className={`px-8 py-4 rounded-2xl font-bold text-sm uppercase tracking-widest transition-all whitespace-nowrap shadow-sm border ${
+            className={`px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap border ${
               selectedCategory === cat 
-                ? "bg-zinc-900 dark:bg-emerald-500 text-white border-zinc-900 dark:border-emerald-500 shadow-xl" 
-                : "bg-white dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 border-stone-100 dark:border-zinc-700 hover:border-emerald-500 hover:text-emerald-500"
+                ? "bg-zinc-900 dark:bg-emerald-500 text-white border-zinc-900 dark:border-emerald-500 shadow-sm" 
+                : "bg-white dark:bg-zinc-900 text-zinc-400 dark:text-zinc-500 border-zinc-200 dark:border-zinc-800 hover:border-emerald-500 hover:text-emerald-500"
             }`}
           >
             {cat}
@@ -175,10 +175,10 @@ const Products = () => {
         ))}
       </div>
 
-      <div className="bg-white dark:bg-zinc-900 border border-stone-100 dark:border-zinc-800 rounded-4xl p-4 mb-16 shadow-sm flex flex-wrap items-center gap-4 transition-colors">
-        <div className="flex flex-col gap-1 px-4">
-            <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest pl-1">Price Range</span>
-            <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className="bg-transparent border-none outline-none font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer text-sm">
+      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-2xl p-3 mb-10 shadow-xs flex flex-wrap items-center gap-4 transition-colors">
+        <div className="flex flex-col gap-0.5 px-3">
+            <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider pl-1">Price Range</span>
+            <select value={priceRange} onChange={(e) => setPriceRange(e.target.value)} className="bg-transparent border-none outline-none font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer text-xs">
                 <option value="all">Any Price</option>
                 <option value="0-50">$0 - $50</option>
                 <option value="50-100">$50 - $100</option>
@@ -186,11 +186,11 @@ const Products = () => {
             </select>
         </div>
 
-        <div className="h-8 w-px bg-stone-100 hidden md:block"></div>
+        <div className="h-6 w-px bg-zinc-200 dark:bg-zinc-800 hidden md:block"></div>
 
-        <div className="flex flex-col gap-1 px-4">
-            <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest pl-1">Sort By</span>
-            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent border-none outline-none font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer text-sm">
+        <div className="flex flex-col gap-0.5 px-3">
+            <span className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider pl-1">Sort By</span>
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent border-none outline-none font-bold text-zinc-700 dark:text-zinc-300 cursor-pointer text-xs">
                 <option value="none">Featured</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
@@ -198,9 +198,9 @@ const Products = () => {
             </select>
         </div>
 
-        <div className="ml-auto flex items-center gap-2 px-4 text-sm font-bold text-zinc-400">
+        <div className="ml-auto flex items-center gap-2 px-3 text-xs font-bold text-zinc-400">
             <span>Total Results:</span>
-            <span className="text-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1 rounded-full">{total}</span>
+            <span className="text-emerald-500 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full font-bold">{total}</span>
         </div>
       </div>
 
@@ -208,15 +208,15 @@ const Products = () => {
         <>
             <ProductGrid products={filteredProducts} />
             {hasMore && (
-                <div className="mt-20 text-center">
+                <div className="mt-16 text-center">
                     <button
                         onClick={handleLoadMore}
                         disabled={loading}
-                        className="bg-emerald-500 hover:bg-zinc-900 text-white px-20 py-6 rounded-4xl font-black text-xl transition-all shadow-2xl shadow-emerald-500/30 hover:scale-105 active:scale-95 disabled:opacity-50"
+                        className="bg-emerald-500 hover:bg-zinc-900 dark:hover:bg-zinc-800 text-white px-12 py-4 rounded-xl font-bold text-base transition-all hover:scale-[1.02] active:scale-98 disabled:opacity-50"
                     >
                         {loading ? "Discovering..." : "Discover More Products"}
                     </button>
-                    <p className="mt-6 text-zinc-400 font-bold uppercase tracking-widest text-xs">
+                    <p className="mt-4 text-zinc-450 dark:text-zinc-500 font-semibold uppercase tracking-wider text-[10px]">
                         Showing {products.length} of {total} products
                     </p>
                 </div>
@@ -229,9 +229,9 @@ const Products = () => {
             ))}
         </div>
       ) : (
-        <div className="py-24 text-center">
-            <h3 className="text-3xl font-black text-zinc-900 dark:text-white mb-2 tracking-tight">Search Result Empty</h3>
-            <p className="text-zinc-400 font-medium">Clear search term to browse all products.</p>
+        <div className="py-20 text-center">
+            <h3 className="text-2xl font-bold text-zinc-800 dark:text-zinc-200 mb-2 tracking-tight">Search Result Empty</h3>
+            <p className="text-zinc-400 dark:text-zinc-500 font-medium text-sm">Clear search term to browse all products.</p>
         </div>
       )}
 
